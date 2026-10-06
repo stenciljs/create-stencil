@@ -21,10 +21,11 @@ jobs:
       - name: 🕸️ Get Core Dependencies
         uses: stenciljs/.github/actions/get-core-dependencies@main
 
-      - name: 🟩 Setup Node 20.15.1
+      - name: 🟩 Setup Node
         uses: actions/setup-node@v6.3.0
         with:
-          node-version: 20.15.1
+          # use the node version pinned in the `volta` field
+          node-version-file: package.json
           cache: 'npm'
 
       - name: 📦 Clean install on Linux (resolve native optional deps)
